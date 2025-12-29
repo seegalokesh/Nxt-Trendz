@@ -6,11 +6,8 @@ import './index.css'
 
 const CartItem = ({cartItem}) => {
   const {id, title, brand, imageUrl, price, quantity} = cartItem
-  const {
-    incrementCartItemQuantity,
-    decrementCartItemQuantity,
-    removeCartItem,
-  } = useContext(CartContext)
+  const {incrementCartItemQuantity, decrementCartItemQuantity, removeCartItem} =
+    useContext(CartContext)
 
   const onIncrement = () => incrementCartItemQuantity(id)
   const onDecrement = () => decrementCartItemQuantity(id)
@@ -22,7 +19,7 @@ const CartItem = ({cartItem}) => {
     <li className="cart-item">
       <img src={imageUrl} alt={title} className="cart-item-img" />
       <div className="cart-item-details">
-        <h1 className="cart-item-title">{title}</h1>
+        <p className="cart-item-title">{title}</p>
         <p className="cart-item-brand">by {brand}</p>
         <div className="quantity-controller">
           <button

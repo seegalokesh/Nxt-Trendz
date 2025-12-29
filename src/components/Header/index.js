@@ -21,7 +21,7 @@ const Header = props => {
         return (
           <>
             {cartItemsCount > 0 ? (
-              <span className="cart-count-badge">{cartList.length}</span>
+              <span className="cart-count">{cartList.length}</span>
             ) : null}
           </>
         )
@@ -45,7 +45,7 @@ const Header = props => {
             type="button"
             className="nav-mobile-btn"
             onClick={onClickLogout}
-          >   
+          >
             <img
               src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-log-out-img.png"
               alt="nav logout"
@@ -69,11 +69,17 @@ const Header = props => {
               </Link>
             </li>
 
-            <li className="nav-menu-item">
-              <Link to="/products" className="nav-link">
-                Products
-              </Link>
-            </li>
+            <li className="nav-menu-item-mobile">
+  <Link to="/products" className="nav-link">
+    <img
+      src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-products-icon.png"
+      alt="nav products"
+      className="nav-bar-img"
+    />
+    <span className="sr-only">Products</span>
+  </Link>
+</li>
+
 
             <li className="nav-menu-item">
               <Link to="/cart" className="nav-link">

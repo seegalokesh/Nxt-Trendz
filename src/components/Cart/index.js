@@ -27,24 +27,27 @@ const Cart = () => {
   )
 
   const renderCartView = () => (
-    <div className="cart-filled-view">
-      <h1 className="cart-heading">My Cart</h1>
-      <p className="cart-items-count">{cartList.length} items in cart</p>
-      <button
-        type="button"
-        className="remove-all-btn"
-        onClick={onClickRemoveAll}
-      >
-        Remove all
-      </button>
-      <ul className="cart-list">
-        {cartList.map(each => (
-          <CartItem key={each.id} cartItem={each} />
-        ))}
-      </ul>
-      <CartSummary />
-    </div>
-  )
+  <div className="cart-filled-view">
+    <h1 className="cart-heading">My Cart</h1>
+
+    <button
+      type="button"
+      className="remove-all-btn"
+      onClick={onClickRemoveAll}
+    >
+      Remove all
+    </button>
+
+    <ul className="cart-list">
+      {cartList.map(each => (
+        <CartItem key={each.id} cartItem={each} />
+      ))}
+    </ul>
+
+    <CartSummary />
+  </div>
+)
+
 
   return (
     <div className="cart-container">
